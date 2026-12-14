@@ -2,7 +2,7 @@
 -- Adds a "Toggle DiffDeck" action: a pane on the right that shows the
 -- uncommitted Git changes of the folder the current terminal is in.
 --
---   require("plugins.diffdeck").setup{ key = "shift+cmd+g" }
+--   require("plugins.diffdeck").setup{ key = "alt+cmd+g" }
 --
 -- Options:
 --   key    bind the action to this key (default: no key)

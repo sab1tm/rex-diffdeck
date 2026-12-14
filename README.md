@@ -10,22 +10,22 @@ git clone https://github.com/sab1tm/rex-diffdeck ~/.config/rex/plugins/diffdeck
 
 ```lua
 -- ~/.config/rex/init.lua
-require("plugins.diffdeck").setup{ key = "shift+cmd+g" }
+require("plugins.diffdeck").setup{ key = "alt+cmd+g" }
 ```
 
 ```sh
 rex config reload
 ```
 
-Then press the key, or run **Toggle DiffDeck** from the command palette. Running it again closes the pane, and so does quitting DiffDeck with `q`.
+`alt+cmd+g` is not used by any built-in Rex action; pick another key or leave `key` out to use only the command palette. Then press the key, or run **Toggle DiffDeck** from the command palette. Running it again closes the pane, and so does quitting DiffDeck with `q`.
 
-If DiffDeck itself is not installed, the action offers to install it with Homebrew (`brew install --cask sab1tm/tap/diffdeck`) or with the [install script](https://github.com/sab1tm/diffdeck/blob/main/install.sh), runs the installer in the new pane and then starts DiffDeck.
+If DiffDeck itself is not installed, the action offers to install it with Homebrew (`brew install --cask sab1tm/tap/diffdeck`) or with the [install script](https://github.com/sab1tm/diffdeck/blob/main/install.sh), runs the installer in the new pane and then starts DiffDeck. The install script puts the binary in `/usr/local/bin` and may ask for your `sudo` password to write there. The Homebrew cask removes the macOS quarantine flag from the binary, since the release is not notarized.
 
 ## Options
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `key` | none | Key to bind the action to, such as `"shift+cmd+g"`. |
+| `key` | none | Key to bind the action to, such as `"alt+cmd+g"`. |
 | `ratio` | `0.6` | Share of the width the current pane keeps. |
 
 ## What it runs
