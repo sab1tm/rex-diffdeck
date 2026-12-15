@@ -46,12 +46,13 @@ local function from_url(url)
 end
 
 -- Returns the directory of the program running in the block, if known.
-local function directory(block)
-  local process = block:process{}
+-- Uses rex.call because Rex 1.0.1 has no callable rex.block(id) handle.
+local function directory(session_id, block_id)
+  local process = rex.call("block.method", { session_id = session_id, block_id = block_id, method = "process" })
   if process and process.foreground and process.foreground.cwd then
     return process.foreground.cwd
   end
-  local reported = block:pwd{}
+  local reported = rex.call("block.method", { session_id = session_id, block_id = block_id, method = "pwd" })
   if reported and reported.pwd then
     return from_url(reported.pwd)
   end
@@ -85,10 +86,10 @@ local function ask_install(found)
   return INSTALL[choice]
 end
 
-function M.toggle(block_id)
+function M.toggle(block_id, session_id)
   local open = find_pane(block_id)
   if open then
-    rex.block(open):close()
+    rex.call("block.close", { session_id = session_id, block_id = open })
     return { closed = open }
   end
 
@@ -109,7 +110,7 @@ function M.toggle(block_id)
     layout = rex.layout.block{
       flavor = SHELL,
       label = LABEL,
-      options = { command = command, cwd = directory(rex.block(block_id)) },
+      options = { command = command, cwd = directory(session_id, block_id) },
     },
   }
   if err ~= nil then error(err, 0) end
@@ -126,7 +127,7 @@ function M.setup(opts)
     description = "Show the uncommitted Git changes of this folder in a pane on the right.",
     keywords = "git diff changes review",
     run = function(ctx)
-      return M.toggle(ctx.block_id)
+      return M.toggle(ctx.block_id, ctx.session_id)
     end,
   }
 
