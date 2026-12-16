@@ -48,13 +48,16 @@ end
 -- Returns the directory of the program running in the block, if known.
 -- Uses rex.call because Rex 1.0.1 has no callable rex.block(id) handle.
 local function directory(session_id, block_id)
-  local process = rex.call("block.method", { session_id = session_id, block_id = block_id, method = "process" })
+  local process, process_err = rex.call("block.method", { session_id = session_id, block_id = block_id, method = "process" })
   if process and process.foreground and process.foreground.cwd then
     return process.foreground.cwd
   end
-  local reported = rex.call("block.method", { session_id = session_id, block_id = block_id, method = "pwd" })
+  local reported, pwd_err = rex.call("block.method", { session_id = session_id, block_id = block_id, method = "pwd" })
   if reported and reported.pwd then
     return from_url(reported.pwd)
+  end
+  if process_err ~= nil and pwd_err ~= nil then
+    error("Could not find the pane's directory: " .. tostring(process_err) .. "; " .. tostring(pwd_err), 0)
   end
 end
 
@@ -89,7 +92,8 @@ end
 function M.toggle(block_id, session_id)
   local open = find_pane(block_id)
   if open then
-    rex.call("block.close", { session_id = session_id, block_id = open })
+    local _, err = rex.call("block.close", { session_id = session_id, block_id = open })
+    if err ~= nil then error(err, 0) end
     return { closed = open }
   end
 
